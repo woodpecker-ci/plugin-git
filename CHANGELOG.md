@@ -1,6 +1,14 @@
 # Changelog
 
-## [2.12.2](https://github.com/woodpecker-ci/plugin-git/releases/tag/2.12.2) - 2026-11-22
+## [2.12.2](https://github.com/woodpecker-ci/plugin-git/releases/tag/2.12.2) - 2026-11-29
+
+### ❤️ Thanks to all contributors! ❤️
+
+@kayaal34
+
+### 📚 Documentation
+
+- docs: document umask and safe-directory settings [[#415](https://github.com/woodpecker-ci/plugin-git/pull/415)]
 
 ### 📦️ Dependency
 
