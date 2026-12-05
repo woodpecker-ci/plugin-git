@@ -12,6 +12,7 @@
 
 ### 📦️ Dependency
 
+- chore(deps): update woodpeckerci/plugin-ready-release-go docker tag to v4.1.5 [[#417](https://github.com/woodpecker-ci/plugin-git/pull/417)]
 - chore(deps): update alpine docker tag to v3.25 [[#418](https://github.com/woodpecker-ci/plugin-git/pull/418)]
 - chore(deps): update pre-commit hook igorshubovych/markdownlint-cli to v0.50.1 [[#414](https://github.com/woodpecker-ci/plugin-git/pull/414)]
 - chore(deps): update woodpeckerci/plugin-ready-release-go docker tag to v4.1.4 [[#413](https://github.com/woodpecker-ci/plugin-git/pull/413)]
