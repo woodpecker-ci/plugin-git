@@ -2,7 +2,7 @@ module github.com/woodpecker-ci/plugin-git
 
 go 1.22
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/joho/godotenv v1.5.1
