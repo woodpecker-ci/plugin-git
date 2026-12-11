@@ -1,6 +1,6 @@
 # Changelog
 
-## [2.12.2](https://github.com/woodpecker-ci/plugin-git/releases/tag/2.12.2) - 2026-12-05
+## [2.12.2](https://github.com/woodpecker-ci/plugin-git/releases/tag/2.12.2) - 2026-12-11
 
 ### ❤️ Thanks to all contributors! ❤️
 
@@ -12,6 +12,7 @@
 
 ### 📦️ Dependency
 
+- chore(deps): update go toolchain directive to v1.27.5 [[#419](https://github.com/woodpecker-ci/plugin-git/pull/419)]
 - chore(deps): update woodpeckerci/plugin-ready-release-go docker tag to v4.1.5 [[#417](https://github.com/woodpecker-ci/plugin-git/pull/417)]
 - chore(deps): update alpine docker tag to v3.25 [[#418](https://github.com/woodpecker-ci/plugin-git/pull/418)]
 - chore(deps): update pre-commit hook igorshubovych/markdownlint-cli to v0.50.1 [[#414](https://github.com/woodpecker-ci/plugin-git/pull/414)]
