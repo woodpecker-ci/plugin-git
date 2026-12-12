@@ -12,6 +12,7 @@
 
 ### 📦️ Dependency
 
+- chore(deps): update woodpeckerci/plugin-ready-release-go docker tag to v4.2.0 [[#422](https://github.com/woodpecker-ci/plugin-git/pull/422)]
 - chore(deps): update pre-commit non-major [[#421](https://github.com/woodpecker-ci/plugin-git/pull/421)]
 - chore(deps): update docker.io/freebsd/freebsd-runtime docker tag to v15.2 [[#420](https://github.com/woodpecker-ci/plugin-git/pull/420)]
 - chore(deps): update go toolchain directive to v1.27.5 [[#419](https://github.com/woodpecker-ci/plugin-git/pull/419)]
