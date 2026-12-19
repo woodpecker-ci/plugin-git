@@ -1,6 +1,6 @@
 # Changelog
 
-## [2.12.2](https://github.com/woodpecker-ci/plugin-git/releases/tag/2.12.2) - 2026-12-14
+## [2.12.2](https://github.com/woodpecker-ci/plugin-git/releases/tag/2.12.2) - 2026-12-19
 
 ### ❤️ Thanks to all contributors! ❤️
 
@@ -12,6 +12,7 @@
 
 ### 📦️ Dependency
 
+- chore(deps): update pre-commit hook hadolint/hadolint to v2.17.0 [[#425](https://github.com/woodpecker-ci/plugin-git/pull/425)]
 - fix(deps): update module github.com/urfave/cli/v3 to v3.15.2 [[#424](https://github.com/woodpecker-ci/plugin-git/pull/424)]
 - fix(deps): update module github.com/urfave/cli/v3 to v3.15.0 [[#423](https://github.com/woodpecker-ci/plugin-git/pull/423)]
 - chore(deps): update woodpeckerci/plugin-ready-release-go docker tag to v4.2.0 [[#422](https://github.com/woodpecker-ci/plugin-git/pull/422)]
