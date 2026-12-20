@@ -355,10 +355,29 @@ func downloadCert(url string) (retStatus bool) {
 	return true
 }
 
-// shouldRetry returns true if the command should be re-executed. Currently
-// this only returns true if the remote ref does not exist.
-func shouldRetry(s string) bool {
-	return strings.Contains(s, "find remote ref")
+// shouldRetry returns true if the command failed on a missing remote ref or a
+// transient network error. Local commands can hit the network too: in a partial
+// clone, checkout and reset fetch missing objects from the promisor remote.
+func shouldRetry(output string) bool {
+	for _, message := range []string{
+		"find remote ref",
+		"Could not resolve host:",
+		"Could not resolve proxy:",
+		"Failed to connect to ",
+		"Connection timed out",
+		"Connection reset by peer",
+		"The requested URL returned error: 502",
+		"The requested URL returned error: 503",
+		"The requested URL returned error: 504",
+		"RPC failed",
+		"early EOF",
+		"unexpected disconnect",
+	} {
+		if strings.Contains(output, message) {
+			return true
+		}
+	}
+	return false
 }
 
 // retryExec is a helper function that retries a command.
