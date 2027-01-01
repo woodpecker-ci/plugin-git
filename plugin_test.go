@@ -689,3 +689,41 @@ func getFileSize(dir, file string) int64 {
 	fi, _ := os.Stat(filename)
 	return fi.Size()
 }
+
+func TestShouldRetry(t *testing.T) {
+	testdata := []struct {
+		name   string
+		output string
+		want   bool
+	}{
+		{name: "missing remote ref", output: "couldn't find remote ref refs/heads/main", want: true},
+		{name: "submodule update network error", output: "Could not resolve host: example.com", want: true},
+		{name: "LFS fetch network error", output: "Could not resolve host: example.com", want: true},
+		{name: "unresolved host", output: "fatal: unable to access 'https://example.com/repo.git/': Could not resolve host: example.com", want: true},
+		{name: "unresolved proxy", output: "fatal: unable to access: Could not resolve proxy: proxy.example.com", want: true},
+		{name: "connection failed", output: "Failed to connect to example.com port 443", want: true},
+		{name: "connection timed out", output: "Connection timed out", want: true},
+		{name: "connection reset", output: "Connection reset by peer", want: true},
+		{name: "HTTP 502", output: "The requested URL returned error: 502", want: true},
+		{name: "HTTP 503", output: "The requested URL returned error: 503", want: true},
+		{name: "HTTP 504", output: "The requested URL returned error: 504", want: true},
+		{name: "RPC failed", output: "error: RPC failed; curl 56", want: true},
+		{name: "early EOF", output: "fatal: early EOF", want: true},
+		{name: "unexpected disconnect", output: "error: unexpected disconnect while reading sideband packet", want: true},
+		{name: "authentication failure", output: "fatal: Authentication failed", want: false},
+		{name: "HTTP 401", output: "The requested URL returned error: 401", want: false},
+		{name: "HTTP 403", output: "The requested URL returned error: 403", want: false},
+		{name: "HTTP 404", output: "The requested URL returned error: 404", want: false},
+		{name: "username prompt", output: "could not read Username for 'https://example.com': terminal prompts disabled", want: false},
+		{name: "other fetch error", output: "fatal: refusing to merge unrelated histories", want: false},
+		{name: "partial clone reset", output: "fatal: unable to access 'https://example.com/repo.git/': Could not resolve host: example.com\nfatal: could not fetch 0123abcd from promisor remote", want: true},
+	}
+
+	for _, td := range testdata {
+		t.Run(td.name, func(t *testing.T) {
+			if got := shouldRetry(td.output); got != td.want {
+				t.Errorf("shouldRetry() = %t, want %t", got, td.want)
+			}
+		})
+	}
+}
